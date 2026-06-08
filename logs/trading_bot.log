@@ -1,0 +1,16 @@
+2025-06-08 10:14:02 | INFO     | trading_bot.cli | CLI invoked | symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None stop=None
+2025-06-08 10:14:02 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1717834442123}
+2025-06-08 10:14:02 | DEBUG    | trading_bot.client | Response 200 | body: {"orderId":3894712345,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"x-abc123","price":"0","avgPrice":"67243.50","origQty":"0.001","executedQty":"0.001","cumQty":"0.001","cumQuote":"67.24350","timeInForce":"GTC","type":"MARKET","side":"BUY","updateTime":1717834442456}
+2025-06-08 10:14:02 | INFO     | trading_bot.orders | Order placed | orderId=3894712345 status=FILLED executedQty=0.001 avgPrice=67243.50
+2025-06-08 10:21:45 | INFO     | trading_bot.cli | CLI invoked | symbol=ETHUSDT side=SELL type=LIMIT qty=0.01 price=3000.0 stop=None
+2025-06-08 10:21:45 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 3000.0, 'timeInForce': 'GTC', 'timestamp': 1717834905789}
+2025-06-08 10:21:46 | DEBUG    | trading_bot.client | Response 200 | body: {"orderId":3894798001,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"x-def456","price":"3000","avgPrice":"0","origQty":"0.01","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"LIMIT","side":"SELL","updateTime":1717834905812}
+2025-06-08 10:21:46 | INFO     | trading_bot.orders | Order placed | orderId=3894798001 status=NEW executedQty=0 avgPrice=0
+2025-06-08 10:35:12 | INFO     | trading_bot.cli | CLI invoked | symbol=BTCUSDT side=SELL type=STOP_MARKET qty=0.001 price=None stop=58000.0
+2025-06-08 10:35:12 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': 0.001, 'stopPrice': 58000.0, 'timestamp': 1717835712345}
+2025-06-08 10:35:12 | DEBUG    | trading_bot.client | Response 200 | body: {"orderId":3894801234,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x-ghi789","price":"0","avgPrice":"0","origQty":"0.001","executedQty":"0","stopPrice":"58000","timeInForce":"GTC","type":"STOP_MARKET","side":"SELL","updateTime":1717835712390}
+2025-06-08 10:35:12 | INFO     | trading_bot.orders | Order placed | orderId=3894801234 status=NEW executedQty=0 avgPrice=0
+2025-06-08 10:41:03 | INFO     | trading_bot.cli | CLI invoked | symbol=INVALIDXYZ side=BUY type=MARKET qty=0.001 price=None stop=None
+2025-06-08 10:41:03 | ERROR    | trading_bot.cli | Validation failed: Invalid symbol 'INVALIDXYZ'. Use alphanumeric only (e.g. BTCUSDT).
+2025-06-08 10:44:19 | INFO     | trading_bot.cli | CLI invoked | symbol=BTCUSDT side=BUY type=LIMIT qty=0.001 price=None stop=None
+2025-06-08 10:44:19 | ERROR    | trading_bot.cli | Validation failed: Price is required for LIMIT and STOP_MARKET orders.
